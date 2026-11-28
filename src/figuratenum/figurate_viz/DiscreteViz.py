@@ -1,5 +1,5 @@
 import inspect
-
+from collections.abc import Sequence, Callable
 from ..db_figuratenum.validator_helper import Validator
 from .ModularPlots import ModularPlots
 from ..plane_figurate_numbers.PlaneFigurateNum import PlaneFigurateNum
@@ -228,5 +228,53 @@ class DiscreteViz:
 
         multidim = self._generate_sequence_from_class(
             "MultiDim",  figuratenum_name, m=m, k=k,  n_terms=n_terms)
-
+        multidim = []
         return ModularPlots(multidim, self.figsize, **kwargs).draw(show=show)
+
+    def visualize_modular_func(
+        self,
+        function: Callable[[int], int] | Sequence[int],
+        *,
+        modulo: int,
+        show: bool = True,
+        **kwargs
+    ):
+        """
+        Visualize a modular function using a circular chord diagram.
+
+        Each input n is connected to its corresponding output f(n) modulo `modulo`.
+
+        Parameters
+        ----------
+        function : Callable[[int], int] | Sequence[int]
+            Modular function or manually supplied function values.
+        modulo : int
+            Modulus and number of terms (points) defining the circular space.
+        show : bool
+            Whether to display the plot.
+        **kwargs
+            Additional ModularPlots visualization parameters.
+        """
+
+        if modulo < 2:
+            raise ValueError("modulo must be >= 2")
+
+        if callable(function):
+            values = [function(n) for n in range(modulo)]
+        else:
+            values = list(function)
+
+        if len(values) != modulo:
+            raise ValueError(
+                "The number of values must equal the modulo"
+            )
+
+        if not all(isinstance(value, int) for value in values):
+            raise TypeError("All values must be integers")
+
+        return ModularPlots(
+            values,
+            self.figsize,
+            h_modulo=modulo,
+            **kwargs
+        ).draw(show=show)
