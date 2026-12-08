@@ -1,27 +1,33 @@
 name: Run tests
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e .[dev,figurate-viz]
+          pip install -e ".[dev,figurate-viz]"
 
       - name: Check if docs are up to date
         run: |
-          if ! git diff --quiet docs/reference/sequences.md; then
+          if ! git diff --quiet -- docs/reference/sequences.md; then
             echo "❌ Docs are outdated."
             echo ""
             echo "Fix it by running:"
