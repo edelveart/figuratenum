@@ -9,6 +9,7 @@ description = "FigurateNum generates and visualizes 235+ plane, space, and multi
 readme = "README.md"
 authors = [{ name = "Edgar Armando Delgado Vega" }]
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 
 classifiers = [
@@ -45,12 +46,9 @@ keywords = [
 
 [project.optional-dependencies]
 dev = ["autopep8", "pytest"]
-figurate-viz = ["matplotlib>=3.10.0", "numpy>=2.2.2", "sympy>=1.12"]
+figurate-viz = ["matplotlib>=3.11.0", "numpy>=2.2.2", "sympy>=1.12"]
 
 [project.urls]
 Homepage = "https://edelveart.github.io/figuratenum"
 Documentation = "https://edelveart.github.io/figuratenum"
 Repository = "https://github.com/edelveart/figuratenum"
-
-[tool.setuptools]
-license-files = ["LICENSE"]
