@@ -248,10 +248,22 @@ class DiscreteViz:
         ----------
         function : Callable[[int], int] | Sequence[int]
             Modular function or manually supplied function values.
+
+            Examples
+            --------
+            Using a callable:
+            >>> d.visualize_modular_func(lambda n: n**5, modulo=40)
+
+            Using a predefined sequence:
+            >>> values = [3 * n for n in range(120)]
+            >>> d.visualize_modular_func(values, modulo=120)
+
         modulo : int
             Modulus and number of terms (points) defining the circular space.
+
         show : bool
             Whether to display the plot.
+
         **kwargs
             Additional ModularPlots visualization parameters.
         """
