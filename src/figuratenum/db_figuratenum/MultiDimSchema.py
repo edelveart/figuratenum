@@ -37,6 +37,7 @@ MultiDimTypes: TypeAlias = Literal[
 
     # Generalized
     "generalized_pentatope",
+    "generalized_polyoctahedral",
     "generalized_k_dim_hypertetrahedron",
     "generalized_biquadratic",
     "generalized_k_dim_hypercube",

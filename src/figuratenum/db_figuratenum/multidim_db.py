@@ -135,6 +135,15 @@ multidim_figuratenum_registers = [
         galois_description=""
     ),
     MultiDimSchema(
+        # OEIS - A402225 - Edgar Delgado, Nov 15 2026
+        "generalized_polyoctahedral",
+        generating_function=x*(1 + 8*x + 11*x**2 + 32*x**3 +
+                               11*x**4 + 8*x**5 + x**6)/((1-x)**5 * (1+x)**4),
+        galois_group="",
+        galois_description=""
+    ),
+
+    MultiDimSchema(
         "generalized_k_dim_hypertetrahedron",
         generating_function=x**2 *
         (1 + (-1)**k * x**(2*k - 3)) / (1 - x**2)**(k + 1),
