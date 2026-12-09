@@ -142,6 +142,14 @@ multidim_figuratenum_registers = [
         galois_group="",
         galois_description=""
     ),
+    MultiDimSchema(
+        # OEIS - A401313 - Edgar Delgado, Nov 26 2026
+        "generalized_hyperdodecahedral",
+        generating_function=x*(1 + 542*x + 53*x**2 + 1940*x **
+                               3 + 53*x**4 + 542*x**5 + x**6)/((1-x)**5*(1+x)**4),
+        galois_group="",
+        galois_description=""
+    ),
 
     MultiDimSchema(
         "generalized_k_dim_hypertetrahedron",
